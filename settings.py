@@ -37,4 +37,4 @@ USER_AUTH_DATA = {
 
 # A random string that is used for security purposes
 # (this has been generated automatically upon project creation)
-SECRET_KEY = "Replace with your own key"
+SECRET_KEY = "123"
