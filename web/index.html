@@ -5,69 +5,68 @@
         <title>Página de ejemplo!</title>
         <link rel="icon" href="/images/favicon.ico">
         <script src="/js/utils/include.js"></script>
+        <!-- bootstrap -->
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="stylesheet" href="/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/css/font-awesome.min.css">
+        <script src="/js/libs/bootstrap.min.js"></script>
     </head>
 
+
+    <!--
+        Body
+    -->
     <body class="dark">
+        <!-- Header -->
         <div id="page-header"></div>
 
-        <h2>Recent pictures</h2>
-        <a href="upload_picture.html">Upload a new picture</a>
-
-        <div class="gallery-container">
-            <div class="photo-block">
-                <div class="photo-header-block">
-                <h2 class="photo-title">Samoyed</h2>
-                <h3 class="photo-score">Score: 4.52</h3>
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md">
+                    <h3>Recent pictures</h3>
                 </div>
-                <div class="photo-image-block">
-                <img class="photo-image" src="https://i.ibb.co/tY1Jcnc/wlZCfCv.jpg">
-                </div>
-                <div class="photo-metadata-block">
-                <p class="photo-description">A very good boy.</p>
-                </div>
-                <div class="photo-edit-block">
-                <button>Edit this photo</button>
-                <button>Delete this photo</button>
-                </div>
-            </div>    
-
-            <div class="photo-block">
-                    <div class="photo-header-block">
-                    <h2 class="photo-title">Anis la hormiga</h2>
-                    <h3 class="photo-score">Score: 4.11</h3>
-                    </div>
-                    <div class="photo-image-block">
-                    <img class="photo-image" src="https://anislahormiga.es/wp-content/uploads/2023/03/Productos-de-Anis-La-Hormiga-scaled.webp">
-                    </div>
-                    <div class="photo-metadata-block">
-                    <p class="photo-description">Typical countryside beberage.</p>
-                    </div>
-                    <div class="photo-edit-block">
-                    <button>Edit this photo</button>
-                    <button>Delete this photo</button>
-                    </div>
+                <hr>
             </div>
-
-            <div class="photo-block">
-                    <div class="photo-header-block">
-                    <h2 class="photo-title">Wifi</h2>
-                    <h3 class="photo-score">Score: 5.00</h3>
+            <!-- Las fotos -->
+            <div class="row text-center">
+                <!-- Foto 1 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-light">
+                        <img src="https://www.korosenai.es/wp-content/uploads/2023/02/chirivias-stardew-valley.jpg.webp" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">CHIRIBIAS</h5>
+                            <p class="card-text">Yo... debo... plantar chiribias...</p>
+                            <p class="text-end">@acelgakarateka</p>
+                        </div>
                     </div>
-                    <div class="photo-image-block">
-                    <img class="photo-image" src="https://www.adslzone.net/app/uploads-adslzone.net/2016/06/router-calor.jpg">
+                </div>
+                <!-- Foto 2 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-light">
+                        <img src="https://anislahormiga.es/wp-content/uploads/2023/03/Productos-de-Anis-La-Hormiga-scaled.webp" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Anis la hormiga</h5>
+                            <p class="card-text">Boffff, pongame 3</p>
+                            <p class="text-end">@GranTimonelGarrix</p>
+                        </div>
                     </div>
-                    <div class="photo-metadata-block">
-                    <p class="photo-description">The wifi is on fire</p>
+                </div>
+                <!-- Foto 3 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-light">
+                        <img src="https://www.adslzone.net/app/uploads-adslzone.net/2016/06/router-calor.jpg" class="card-img-top">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Waifai</h5>
+                            <p class="card-text">The wifi is on fire</p>
+                            <p class="text-end">@Sxselo</p>
+                        </div>
                     </div>
-                    <div class="photo-edit-block">
-                    <button>Edit this photo</button>
-                    <button>Delete this photo</button>
-                    </div>
+                </div>
             </div>
-
         </div>
     
         
+        <!-- Scripts -->
         <script>
             include("header.html", "#page-header");
         </script>
