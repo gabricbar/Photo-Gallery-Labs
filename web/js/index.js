@@ -1,8 +1,8 @@
+"use strict";
 import { parseHTML } from "/js/utils/parseHTML.js";
 import { photoRenderer } from "/js/renderers/photos.js";
 import { galleryRenderer } from '/js/renderers/gallery.js';
 
-"use strict";
 
 function main() {
     let container = document.getElementById("gallery");
@@ -36,10 +36,18 @@ function main() {
         date: "26/03/2019",
         },
 
-    ];  //FIN photos
-        let gallery = galleryRenderer.asCardGallery(photos);
-        container.appendChild(gallery);
-
+    ];  // FIN photos
+    let gallery = galleryRenderer.asCardGallery(photos);
+    container.appendChild(gallery);
+    // Botones
+    let button = document.getElementById("test-button");
+    button.onclick = clickHandler;
+    // mouseenter / mouseleave
+    let cards = document.querySelectorAll("div.card");
+    for (let card of cards) {
+        card.onmouseenter = handleMouseEnter;
+        card.onmouseleave = handleMouseLeave;
+    }
 
 //FIN MAIN
 }
@@ -47,7 +55,21 @@ function main() {
 document.addEventListener("DOMContentLoaded", main);
 
 // Funciones
+function clickHandler(event) {
+    let target = event.target;
+    let text = target.textContent;
+    alert(text);
+}
 
+function handleMouseEnter(event) {
+    let card = event.target;
+    card.style.border = "2px solid blue"
+}
+
+function handleMouseLeave(event) {
+    let card = event.target;
+    card.style.border = "none";
+}
 
 
 //-------------------------------------------
