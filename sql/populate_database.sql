@@ -1,21 +1,21 @@
 INSERT INTO Users
 VALUES
-	(1, 'Agustín', 'Borrego', '654321987', 'agu@gallery.com', 'agu', 'pbkdf2:sha256:150000$uqfMc1rm$37b2a7fc88de0ce96f3cc0c4e47915414542eac2f98ff32e589af89f41ff5b58', 'https://github.eii.us.es/avatars/u/22?s=460'),
-	(2, 'David', 'Ruiz', '987654321', 'david@gallery.com', 'druiz', 'pbkdf2:sha256:150000$tbwxky0J$0d8d6c0b7a9f46d69f3c3502178d4ac3fe1b4dafa7c362ccc401e9f65106b127', 'https://github.eii.us.es/avatars/u/32?s=460'),
-	(3, 'Inma', 'Hernández', '456123789', 'inma@gallery.com', 'inma', 'pbkdf2:sha256:150000$RVTpLkIl$976062ffde4796faa57d73fb0abc6743fe337849589163cfe6e3334f477883d7', 'https://github.eii.us.es/avatars/u/38?s=460');
+	(1, 'Demo', 'User 1', '000000001', 'demo1@example.invalid', 'demo1', 'pbkdf2:sha256:150000$80277b7e6c4c9a41$3155d9b743d60e50635ddeb36809913358a828619983273f19b4d551593e9fdc', '/images/avatar.png'),
+	(2, 'Demo', 'User 2', '000000002', 'demo2@example.invalid', 'demo2', 'pbkdf2:sha256:150000$23dc171d1fd7652c$d811b83d030251a0f3539edafe65f97346fc7864b9cb3336adb0a5fb9e1dfe61', '/images/avatar.png'),
+	(3, 'Demo', 'User 3', '000000003', 'demo3@example.invalid', 'demo3', 'pbkdf2:sha256:150000$10457cde21786f13$352b936682108bca3e41590cf033671dae4e8d862b04293e6b8a1ceeebf66ce4', '/images/avatar.png');
 
 INSERT INTO Photos
 VALUES
-	(1, 'Tortilla', 'A typical Spanish tortilla. With onion, of course.', '2012-04-23 18:25:43', 'https://comidasespanolas.com/wp-content/uploads/2019/12/Receta-de-tortilla-espa%C3%B1ola-tradicional.jpg', 'Public', 1),
-	(2, 'Samoyed', 'A very fluffy dog', '2013-04-23 18:21:43', 'https://www.dogsnsw.org.au/media/img/BrowseAllBreed/Samoyed-.jpg', 'Public', 2),
-	(3, 'Coding in C#', 'A piece of very intricate code', '2020-04-23 18:20:43', 'https://pbs.twimg.com/media/Ea4HJNaXsAEbzzF?format=jpg&name=900x900', 'Public', 3),
-	(4, 'The future society', 'This is what society would look like if PHP didn\'t exist', '2016-05-10 18:21:43', 'https://pbs.twimg.com/media/Eeeb3R0VAAAiVCp.jpg', 'Public', 1),
-	(5, 'Comfy cat', 'A drawing of a cat about to sleep', '2016-04-23 18:21:43', 'https://pbs.twimg.com/media/EZ4Z2QDUYAANA-Z?format=png', 'Public', 2),
-	(6, 'Seville', 'The beautiful city of Seville, Spain', '2016-04-23 18:20:43', 'https://urbansevilla.es/wp-content/uploads/2019/03/urban-sevilla-foto-ciudad.jpg', 'Public', 3),
-	(7, 'Mont Saint-Michel', 'An island located in Normandy, France', '2019-04-23 18:20:43', 'https://www.timetravelturtle.com/wp-content/uploads/2019/11/Mont-St-Michel-2019-356_new.jpg', 'Public', 2),
-	(8, 'Night operations', 'A plane flying over Toronto at night', '2020-02-28 13:33:37', 'https://www.airlive.net/wp-content/uploads/2016/09/maxresdefault-23.jpg', 'Private', 1),
-	(9, 'Abstract art', 'A very weird clipart', '2015-05-01 12:23:11', 'https://clipartart.com/images/worst-clipart-ever-1.jpg', 'Private', 2),
-	(10, 'Knitting', 'Very relaxing', '2019-01-12 21:30:00', 'https://cdn.shopify.com/s/files/1/0078/5065/5857/t/8/assets/62638885ceb5--CocoKnitsBook_Appendix_Photo5_2692.jpg?1338', 'Private', 3);
+	(1, 'Tortilla', 'A typical Spanish tortilla. With onion, of course.', '2012-04-23 18:25:43', '/images/placeholder-img.jpg', 'Public', 1),
+	(2, 'Samoyed', 'A very fluffy dog', '2013-04-23 18:21:43', '/images/placeholder-img.jpg', 'Public', 2),
+	(3, 'Coding in C#', 'A piece of very intricate code', '2020-04-23 18:20:43', '/images/placeholder-img.jpg', 'Public', 3),
+	(4, 'The future society', 'This is what society would look like if PHP didn\'t exist', '2016-05-10 18:21:43', '/images/placeholder-img.jpg', 'Public', 1),
+	(5, 'Comfy cat', 'A drawing of a cat about to sleep', '2016-04-23 18:21:43', '/images/placeholder-img.jpg', 'Public', 2),
+	(6, 'Seville', 'The beautiful city of Seville, Spain', '2016-04-23 18:20:43', '/images/placeholder-img.jpg', 'Public', 3),
+	(7, 'Mont Saint-Michel', 'An island located in Normandy, France', '2019-04-23 18:20:43', '/images/placeholder-img.jpg', 'Public', 2),
+	(8, 'Night operations', 'A plane flying over Toronto at night', '2020-02-28 13:33:37', '/images/placeholder-img.jpg', 'Private', 1),
+	(9, 'Abstract art', 'A very weird clipart', '2015-05-01 12:23:11', '/images/placeholder-img.jpg', 'Private', 2),
+	(10, 'Knitting', 'Very relaxing', '2019-01-12 21:30:00', '/images/placeholder-img.jpg', 'Private', 3);
 
 INSERT INTO BadWords (word)
 VALUES

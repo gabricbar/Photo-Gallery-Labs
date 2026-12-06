@@ -9,9 +9,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <link rel="stylesheet" href="/css/bootstrap.min.css">
         <link rel="stylesheet" href="/css/font-awesome.min.css">
+        <!-- JS -->
         <script src="/js/libs/bootstrap.min.js"></script>
         <script src="js/photo_detail.js" type="module"></script>
         <script src="js/libs/axios.min.js"></script>
+        <script src="js/header.js" type="module"></script>
     </head>
     <body class="dark">
         <!-- Header -->
@@ -32,11 +34,11 @@
                     </div>  
                 </div>
                 
-                <div class="col-md-3">
-                    <div>
+                <div class="col-md-3" id="actions-col">
+                    <p>
                         <button id="button-edit" class="btn btn-primary">Edit this photo</button>
                         <button id="button-delete" class="btn btn-danger">Delete this photo</button>
-                    </div>
+                    </p>
                     <form>
                         <div class="form-group">
                             <label for="rating-input">Rate this photo:</label>

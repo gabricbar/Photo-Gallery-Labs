@@ -1,6 +1,8 @@
 "use strict";
 import { messageRenderer } from "/js/renderers/messages.js";
 import { userValidator } from "/js/validators/users.js";
+import { sessionManager } from "/js/utils/session.js";
+import { authAPI } from "/js/api/auth.js";
 
 function main() {
     let registerForm = document.getElementById("register-form");
@@ -17,11 +19,26 @@ function handleSubmitRegister(event) {
         let errorsDiv = document.getElementById("errors");
         errorsDiv.innerHTML = "";
         for (let error of errors) {
-            messageRenderer.showErrorMessage(error);
-        }
+                messageRenderer.showErrorMessage(error);
+            }
+    } else {
+        sendRegister(formData);
     }
 }
 
 
-//  Esto no sé muy bien que hace
+async function sendRegister(formData) {
+    try {
+        let loginData = await authAPI.register(formData);
+        let sessionToken = loginData.sessionToken;
+        let loggedUser = loginData.user;
+        sessionManager.login(sessionToken, loggedUser);
+        window.location.href = "index.html";
+    } catch (err) {
+        messageRenderer.showErrorMessage("Error registering a new user", err);
+    }
+}
+
+
+
 document.addEventListener("DOMContentLoaded", main);

@@ -3,6 +3,7 @@
 import { photoRenderer } from "/js/renderers/photos.js";
 import { photosAPI_auto } from "/js/api/_photos.js";
 import { messageRenderer } from "/js/renderers/messages.js";
+import { sessionManager } from "/js/utils/session.js";
 
 
 // Get the ID of the photo to load from the URL params
@@ -21,8 +22,10 @@ async function main() {
     deleteBtn.onclick = handleDelete;
     let editBtn = document.querySelector("#button-edit");
     editBtn.onclick = handleEdit;
+    hideActionsColumn();
 }
 
+//  Funciones
 async function loadCurrentPhoto() {
     let pageTitle = document.getElementById("page-title");
     let urlInput = document.getElementById("input-url");
@@ -70,6 +73,12 @@ async function handleSubmitPhoto(event) {
     }
 }
 
+function hideActionsColumn() {
+    let actions_col = document.getElementById("actions-col");
+    if (!sessionManager.isLogged()) {
+        actions_col.style.display = "none";
+    }
+}
 
 function handleEdit(event) {
     window.location.href = "edit_photo.html?photoId=" + photoId;

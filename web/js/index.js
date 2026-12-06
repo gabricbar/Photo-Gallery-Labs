@@ -2,28 +2,32 @@
 import { parseHTML } from "/js/utils/parseHTML.js";
 import { photoRenderer } from "/js/renderers/photos.js";
 import { galleryRenderer } from '/js/renderers/gallery.js';
+import { photoswithusersAPI_auto } from "/js/api/_photoswithusers.js";
+import { messageRenderer } from "./renderers/messages.js";
 
+async function main() {
+    let galleryPhotos = await loadPhotos();
+    let container = document.getElementById ("divGallery");
 
-function main() {
-    loadAllPhotos();
+	container.appendChild (galleryRenderer.asCardGallery (galleryPhotos));
+    
+    let photoReference = document.querySelectorAll("div.photo-block");
+
+    for (let photo of photoReference) {
+        photo.onmouseenter = handleMouseEnter;
+        photo.onmouseleave = handleMouseLeave;
+    }
 
 //FIN MAIN
 }
 
-document.addEventListener("DOMContentLoaded", main);
 
 // Funciones
-async function loadAllPhotos() {
-    let galleryContainer = document.querySelector("div.container");
-    try {
-        let photos = await photosAPI_auto.getAll();
-        let cardGallery = galleryRenderer.asCardGallery(photos);
-        galleryContainer.appendChild(cardGallery);
-    } catch (err) {
-        messageRenderer.showErrorMessage("Error while loading photos",
-        err);
-    }
+async function loadPhotos() {
+    let photos = await photoswithusersAPI_auto.getAll();
+    return photos;
 }
+
 document.addEventListener("DOMContentLoaded", main);
 
 
@@ -42,15 +46,5 @@ function handleMouseLeave(event) {
     let card = event.target;
     card.style.border = "none";
 }
-
-
-//-------------------------------------------
-function isEven(x) {
-    return x % 2 === 0;
-}
-let numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-let evenNumbers = numbers.filter(isEven);
-console.log(evenNumbers); // [2, 4, 6, 8]
-
 
 

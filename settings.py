@@ -1,3 +1,6 @@
+import os
+import secrets
+
 ###############################################################################
 # Project-specific settings
 ###############################################################################
@@ -9,9 +12,9 @@ DEBUG_ENABLED = False
 DB_CONN = {
     "host": "127.0.0.1",
     "port": 3306,
-    "username": "iissi_user",
-    "password": "iissi$user",
-    "database": "gallery",
+    "username": os.environ.get("PGL_DB_USER", "iissi_user"),
+    "password": os.environ.get("PGL_DB_PASSWORD", ""),
+    "database": os.environ.get("PGL_DB_NAME", "gallery"),
 }
 
 # The sequence of SQL scripts located in the sql/ folder that must
@@ -37,4 +40,4 @@ USER_AUTH_DATA = {
 
 # A random string that is used for security purposes
 # (this has been generated automatically upon project creation)
-SECRET_KEY = "123"
+SECRET_KEY = os.environ.get("PGL_SECRET_KEY") or secrets.token_hex(32)
